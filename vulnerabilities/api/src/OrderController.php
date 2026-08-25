@@ -101,11 +101,13 @@ class OrderController
 			return $response;
 		}
 
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $gc = new GenericController("notFound");
+            $gc->processRequest();
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		$response['status_code_header'] = 'HTTP/1.1 200 OK';
 		$response['body'] = json_encode ($this->data[$id]->toArray($this->version));
 		return $response;
@@ -183,11 +185,13 @@ class OrderController
 		}
 
 		$input = (array) json_decode(file_get_contents('php://input'), TRUE);
-		if (! $this->validateAdd($input)) {
-			$gc = new GenericController("unprocessable");
-			$gc->processRequest();
-			exit();
-		}
+        if (! $this->validateAdd($input)) {
+            $gc = new GenericController("unprocessable");
+            $gc->processRequest();
+            $response['status_code_header'] = 'HTTP/1.1 422 Unprocessable Entity';
+            $response['body'] = json_encode(['error' => 'Invalid input']);
+            return $response;
+        }
 		$order = new Order(null, $input['name'], $input['address'], $input['items'], 0);
 		$this->data[] = $order;
 		$response['status_code_header'] = 'HTTP/1.1 201 Created';
@@ -237,17 +241,21 @@ class OrderController
 			return $response;
 		}
 
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $gc = new GenericController("notFound");
+            $gc->processRequest();
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		$input = (array) json_decode(file_get_contents('php://input'), TRUE);
-		if (! $this->validateUpdate($input)) {
-			$gc = new GenericController("unprocessable");
-			$gc->processRequest();
-			exit();
-		}
+        if (! $this->validateUpdate($input)) {
+            $gc = new GenericController("unprocessable");
+            $gc->processRequest();
+            $response['status_code_header'] = 'HTTP/1.1 422 Unprocessable Entity';
+            $response['body'] = json_encode(['error' => 'Invalid input']);
+            return $response;
+        }
 		if (array_key_exists ("name", $input)) {
 			$this->data[$id]->name = $input['name'];
 		}
@@ -290,11 +298,13 @@ class OrderController
 			return $response;
 		}
 
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $gc = new GenericController("notFound");
+            $gc->processRequest();
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		unset ($this->data[$id]);
 		$response['status_code_header'] = 'HTTP/1.1 200 OK';
 		$response['body'] = null;
