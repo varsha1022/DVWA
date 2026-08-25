@@ -244,8 +244,8 @@ class LoginController
 						break;
 					default:
 						$gc = new GenericController("notFound");
-						$gc->processRequest();
-						exit();
+                        $gc->processRequest();
+                        return;
 				};
 				break;
 			case 'OPTIONS':
