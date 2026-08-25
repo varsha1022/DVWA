@@ -8,8 +8,8 @@ dvwaDatabaseConnect();
 On high and impossible, only the admin is allowed to retrieve the data.
 */
 if ((dvwaSecurityLevelGet() == "high" || dvwaSecurityLevelGet() == "impossible") && dvwaCurrentUser() != "admin") {
-	print json_encode (array ("result" => "fail", "error" => "Access denied"));
-	exit;
+    print json_encode (array ("result" => "fail", "error" => "Access denied"));
+    return;
 }
 
 $query  = "SELECT user_id, first_name, last_name FROM users";
@@ -38,5 +38,5 @@ while ($row = mysqli_fetch_row($result) ) {
 }
 
 print json_encode ($users);
-exit;
+return;
 ?>
