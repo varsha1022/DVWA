@@ -15,7 +15,7 @@ dvwaDatabaseConnect();
 
 if (array_key_exists ("btnClear", $_POST)) {
 	$query  = "TRUNCATE guestbook;";
-	$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+	$db_conn = $GLOBALS["___mysqli_ston"]; $result = mysqli_query($db_conn, $query); if (! $result) { $error = is_object($db_conn) ? mysqli_error($db_conn) : mysqli_connect_error(); echo '<pre>' . $error . '</pre>'; }
 }
 
 $vulnerabilityFile = '';
