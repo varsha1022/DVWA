@@ -13,6 +13,6 @@ Have a look at these two files for possible vulnerabilities:
 if (dvwaCurrentUser() != "admin") {
 	print "Unauthorised";
 	http_response_code(403);
-	exit;
+	return;
 }
 ?>
