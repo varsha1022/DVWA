@@ -1,9 +1,11 @@
 openapi: 3.0.0
+security:
+  - http: []
 info:
   title: 'DVWA API'
   contact:
     url: 'https://github.com/digininja/DVWA/'
-    email: robin@digi.ninja
+    email: robin@digininja.com
   version: '0.1'
 servers:
   -
@@ -11,9 +13,14 @@ servers:
     description: 'API server'
 paths:
   /vulnerabilities/api/v2/health/echo:
-    post:
+      post:
+      security:
+        - http: []
       tags:
-        - health
+        - name: health
+          description: 'Health operations.'
+      security:
+        - http: []
       description: 'Echo, echo, cho, cho, o o ....'
       operationId: echo
       requestBody:
@@ -25,10 +32,35 @@ paths:
       responses:
         '200':
           description: 'Successful operation.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Words'
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   /vulnerabilities/api/v2/health/connectivity:
     post:
       tags:
-        - health
+        - name: health
+          description: 'Health operations.'
+      security:
+        - http: []
       description: 'The server occasionally loses connectivity to other systems and so this can be used to check connectivity status.'
       operationId: checkConnectivity
       requestBody:
@@ -40,30 +72,95 @@ paths:
       responses:
         '200':
           description: 'Successful operation.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Target'
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   /vulnerabilities/api/v2/health/status:
     get:
       tags:
-        - health
+        - name: health
+          description: 'Health operations.'
       description: 'Get the health of the system.'
       operationId: getHealthStatus
+      security:
+        - http: []
       responses:
         '200':
           description: 'Successful operation.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: 'ok'
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   /vulnerabilities/api/v2/health/ping:
     get:
       tags:
-        - health
+        - name: health
+          description: 'Health operations.'
       description: 'Simple ping/pong to check connectivity.'
       operationId: ping
+      security:
+        - http: []
       responses:
         '200':
           description: 'Successful operation.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pong:
+                    type: string
+                    example: 'pong'
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   /vulnerabilities/api/v2/login/login:
     post:
       tags:
-        - login
+        - name: login
+          description: 'Login operations.'
       description: 'Login as user.'
       operationId: login
+      security:
+        - http: []
       requestBody:
         description: 'The login credentials.'
         content:
@@ -75,12 +172,40 @@ paths:
           description: 'Successful operation.'
         '401':
           description: 'Invalid credentials.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   /vulnerabilities/api/v2/login/check_token:
     post:
       tags:
-        - login
+        - name: login
+          description: 'Login operations.'
       description: 'Check a token is valid.'
       operationId: check_token
+      security:
+        - http: []
       requestBody:
         description: 'The token to test.'
         content:
@@ -92,10 +217,17 @@ paths:
           description: 'Successful operation.'
         '401':
           description: 'Token is invalid.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   '/vulnerabilities/api/v2/order/{id}':
     get:
       tags:
-        - order
+        - name: order
       description: 'Get a order by ID.'
       operationId: getOrderByID
       parameters:
@@ -105,6 +237,9 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000000
       responses:
         '200':
           description: 'Successful operation.'
@@ -114,12 +249,27 @@ paths:
                 $ref: '#/components/schemas/Order'
         '404':
           description: 'Order not found.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
       security:
-        -
-          scalar: basicAuth
+        - http: []
     put:
       tags:
-        - order
+        - name: order
       description: 'Update an order by ID.'
       operationId: updateOrder
       parameters:
@@ -129,6 +279,9 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000000
       requestBody:
         description: 'New order data.'
         content:
@@ -144,11 +297,36 @@ paths:
                 $ref: '#/components/schemas/Order'
         '404':
           description: 'Order not found'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
         '422':
           description: 'Invalid order object provided'
     delete:
       tags:
-        - order
+        - name: order
       description: 'Delete order by ID.'
       operationId: deleteOrderById
       parameters:
@@ -158,6 +336,11 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000000
+      security:
+        - http: []
       responses:
         '200':
           description: 'Successful operation.'
@@ -169,6 +352,8 @@ paths:
         - order
       description: 'Get all orders.'
       operationId: getOrders
+      security:
+        - http: []
       responses:
         '200':
           description: 'Successful operation.'
@@ -176,13 +361,25 @@ paths:
             application/json:
               schema:
                 type: array
+                maxItems: 1000
                 items:
                   $ref: '#/components/schemas/Order'
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
     post:
       tags:
         - order
       description: 'Create a new order.'
       operationId: addOrder
+      security:
+        - http: []
       requestBody:
         description: 'Order data.'
         content:
@@ -196,8 +393,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
         '422':
           description: 'Invalid order object provided'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
   '/vulnerabilities/api/v2/user/{id}':
     get:
       tags:
@@ -220,9 +442,22 @@ paths:
                 $ref: '#/components/schemas/User'
         '404':
           description: 'User not found.'
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+      security:
+        - http: []
     put:
       tags:
         - user
+      security:
+        - http: []
       description: 'Update a user by ID.'
       operationId: updateUser
       parameters:
@@ -232,6 +467,9 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000000
       requestBody:
         description: 'New user data.'
         content:
@@ -261,11 +499,63 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000000
+      security:
+        - http: []
       responses:
         '200':
           description: 'Successful operation.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '401':
+          description: 'Unauthorized.'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+        '403':
+          description: 'Forbidden.'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
         '404':
           description: 'User not found'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+      security:
+        - http: []
   /vulnerabilities/api/v2/user/:
     get:
       tags:
@@ -279,8 +569,38 @@ paths:
             application/json:
               schema:
                 type: array
+                maxItems: 1000
                 items:
                   $ref: '#/components/schemas/User'
+        '401':
+          description: 'Unauthorized.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '403':
+          description: 'Forbidden.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+      security:
+        - http: []
     post:
       tags:
         - user
@@ -299,16 +619,44 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
+        '415':
+          description: 'Unsupported media type.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
         '422':
           description: 'Invalid user object provided'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        default:
+          description: 'Unexpected error.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
 components:
   schemas:
     Target:
       required:
         - target
+      additionalProperties: false
       properties:
         target:
           type: string
+          pattern: '^[A-Za-z0-9 .-]{1,200}$'
+          maxLength: 200
           example: digi.ninja
       type: object
     Words:
@@ -317,64 +665,103 @@ components:
       properties:
         words:
           type: string
+          pattern: '^[A-Za-z0-9 _-]{1,200}$'
+          maxLength: 200
           example: 'Hello World'
       type: object
     Credentials:
       required:
         - username
         - password
+      additionalProperties: false
       properties:
         username:
           type: string
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
           example: user
         password:
           type: string
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
           example: password
       type: object
     Order:
+      additionalProperties: false
       properties:
         id:
           type: integer
+          format: int32
+          minimum: 1
+          maximum: 1000000
           example: 1
         name:
           type: string
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
           example: 'Tony Hart'
         address:
           type: string
+          pattern: '^[A-Za-z0-9 _-]{1,200}$'
+          maxLength: 200
           example: 'BBC Television Centre, London W3 6XZ'
         items:
           type: string
+          pattern: '^[A-Za-z0-9 ,*._-]{1,200}$'
+          maxLength: 200
           example: '1 * brush, 2 * paints, 1 * easel'
         status:
           type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
           example: 1
       type: object
     OrderAdd:
       required:
         - level
         - name
+      additionalProperties: false
       properties:
         name:
           type: string
           example: fred
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
         address:
           type: string
           example: '1 High Street, Atown'
+          pattern: '^[A-Za-z0-9 _-]{1,200}$'
+          maxLength: 200
         items:
           type: string
+          pattern: '^[A-Za-z0-9 ,*._-]{1,200}$'
+        level:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+          example: 1
           example: '2 * brushes'
       type: object
     OrderUpdate:
+      additionalProperties: false
       properties:
         name:
           type: string
           example: fred
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
         address:
           type: string
           example: '1 High Street, Atown'
+          pattern: '^[A-Za-z0-9 _-]{1,200}$'
+          maxLength: 200
         items:
           type: string
           example: '2 * brushes'
+          pattern: '^[A-Za-z0-9 ,*._-]{1,200}$'
+          maxLength: 200
       type: object
     Token:
       required:
@@ -383,17 +770,28 @@ components:
         token:
           type: string
           example: '11111'
+          pattern: '^[A-Za-z0-9]{1,100}$'
+          maxLength: 100
       type: object
     User:
+      additionalProperties: false
       properties:
         id:
           type: integer
+          format: int32
+          minimum: 1
+          maximum: 1000000
           example: 1
         name:
           type: string
           example: fred
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
         level:
           type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
           example: 1
       type: object
     UserAdd:
@@ -404,9 +802,15 @@ components:
         name:
           type: string
           example: fred
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
         level:
           type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
           example: 1
+      additionalProperties: false
       type: object
     UserUpdate:
       required:
@@ -415,6 +819,9 @@ components:
         name:
           type: string
           example: fred
+          pattern: '^[A-Za-z0-9 _-]{1,100}$'
+          maxLength: 100
+      additionalProperties: false
       type: object
   securitySchemes:
     http:
