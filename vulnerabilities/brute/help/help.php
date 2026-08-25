@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+		<td><div class="code">
 		<h3>About</h3>
 		<p>Password cracking is the process of recovering passwords from data that has been stored in or transmitted by a computer system.
 			A common approach is to repeatedly try guesses for the password.</p>
