@@ -8,11 +8,22 @@ if( isset( $_GET[ 'Login' ] ) ) {
 	// Sanitise password input
 	$pass = $_GET[ 'password' ];
 	$pass = ((isset($GLOBALS["___mysqli_ston"]) && is_object($GLOBALS["___mysqli_ston"])) ? mysqli_real_escape_string($GLOBALS["___mysqli_ston"],  $pass ) : ((trigger_error("[MySQLConverterToo] Fix the mysql_escape_string() call! This code does not work.", E_USER_ERROR)) ? "" : ""));
-	$pass = md5( $pass );
+	$pass = hash('sha256', $pass);
 
 	// Check the database
 	$query  = "SELECT * FROM `users` WHERE user = '$user' AND password = '$pass';";
-	$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+	$mysqli_conn = $GLOBALS["___mysqli_ston"];
+	$result = mysqli_query($mysqli_conn, $query);
+	if ( $result === false ) {
+		$conn_err = '';
+		if (is_object($mysqli_conn)) {
+			$conn_err = mysqli_error($mysqli_conn);
+		} else {
+			$err = mysqli_connect_error();
+			$conn_err = $err ? $err : '';
+		}
+		$html .= '<pre>' . htmlspecialchars($conn_err, ENT_QUOTES, 'UTF-8') . '</pre>';
+	}
 
 	if( $result && mysqli_num_rows( $result ) == 1 ) {
 		// Get users details
@@ -25,7 +36,6 @@ if( isset( $_GET[ 'Login' ] ) ) {
 	}
 	else {
 		// Login failed
-		sleep( 2 );
 		$html .= "<pre><br />Username and/or password incorrect.</pre>";
 	}
 
