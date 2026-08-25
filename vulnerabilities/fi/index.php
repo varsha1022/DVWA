@@ -35,8 +35,8 @@ require_once DVWA_WEB_PAGE_TO_ROOT . "vulnerabilities/fi/source/{$vulnerabilityF
 if( isset( $file ) )
 	include( $file );
 else {
-	header( 'Location:?page=include.php' );
-	exit;
+    header( 'Location:?page=include.php' );
+
 }
 
 dvwaHtmlEcho( $page );
