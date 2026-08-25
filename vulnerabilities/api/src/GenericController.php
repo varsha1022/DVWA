@@ -74,7 +74,7 @@ class GenericController
 		header($response['status_code_header']);
 		if ($response['body']) {
 			echo $response['body'];
-		}
-		exit();
+        }
+        return;
 	}
 }
