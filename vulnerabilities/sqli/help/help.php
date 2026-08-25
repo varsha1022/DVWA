@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+	<td><div id="code_inner">
 		<h3>About</h3>
 		<p>A SQL injection attack consists of insertion or "injection" of a SQL query via the input data from the client to the application.
 			A successful SQL injection exploit can read sensitive data from the database, modify database data (insert/update/delete), execute administration operations on the database
