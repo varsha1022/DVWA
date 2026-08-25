@@ -1,17 +1,27 @@
 <?php
 function encrypt ($plaintext, $key) {
-	$e = openssl_encrypt($plaintext, 'aes-128-ecb', $key, OPENSSL_PKCS1_PADDING);
-	if ($e === false) {
-		throw new Exception ("Encryption failed");
-	}
-	return $e;
+    $method = 'AES-128-CBC';
+    $ivlen = openssl_cipher_iv_length($method);
+    $iv = openssl_random_pseudo_bytes($ivlen);
+    $e = openssl_encrypt($plaintext, $method, $key, OPENSSL_RAW_DATA, $iv);
+    if ($e === false) {
+        throw new InvalidArgumentException("Encryption failed");
+    }
+    return $iv . $e;
 }
 function decrypt ($ciphertext, $key) {
-	$e = openssl_decrypt($ciphertext, 'aes-128-ecb', $key, OPENSSL_PKCS1_PADDING);
-	if ($e === false) {
-		throw new Exception ("Decryption failed");
-	}
-	return $e;
+    $method = 'AES-128-CBC';
+    $ivlen = openssl_cipher_iv_length($method);
+    if (strlen($ciphertext) < $ivlen) {
+        throw new InvalidArgumentException("Ciphertext too short for decryption");
+    }
+    $iv = substr($ciphertext, 0, $ivlen);
+    $cipher_raw = substr($ciphertext, $ivlen);
+    $e = openssl_decrypt($cipher_raw, $method, $key, OPENSSL_RAW_DATA, $iv);
+    if ($e === false) {
+        throw new InvalidArgumentException("Decryption failed");
+    }
+    return $e;
 }
 
 $key = "ik ben een aardbei";
