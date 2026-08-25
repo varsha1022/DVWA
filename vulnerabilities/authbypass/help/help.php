@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+		<td><div id="code_inner">
 		<h3>About</h3>
 		<p>
 			When developers have to build authorisation matrices into complex systems it is easy for them to miss adding the right checks in every place, especially those
