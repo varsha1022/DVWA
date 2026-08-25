@@ -36,7 +36,7 @@ if ($change) {
 	if( $pass_new == $pass_conf ) {
 		// They do!
 		$pass_new = mysqli_real_escape_string ($GLOBALS["___mysqli_ston"], $pass_new);
-		$pass_new = md5( $pass_new );
+        $pass_new = password_hash($pass_new, PASSWORD_DEFAULT);
 
 		// Update the database
 		$current_user = dvwaCurrentUser();
@@ -56,8 +56,7 @@ if ($change) {
 	if ($request_type == "json") {
 		generateSessionToken();
 		header ("Content-Type: application/json");
-		print json_encode (array("Message" =>$return_message));
-		exit;
+        print json_encode (array("Message" =>$return_message));
 	} else {
 		$html .= "<pre>" . $return_message . "</pre>";
 	}
