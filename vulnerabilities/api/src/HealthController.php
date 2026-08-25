@@ -152,8 +152,8 @@ class HealthController
 						break;
 					default:
 						$gc = new GenericController("notFound");
-						$gc->processRequest();
-						exit();
+                        $gc->processRequest();
+                        return;
 				};
 				break;
 			case 'GET':
@@ -166,8 +166,8 @@ class HealthController
 						break;
 					default:
 						$gc = new GenericController("notFound");
-						$gc->processRequest();
-						exit();
+                        $gc->processRequest();
+                        return;
 				};
 				break;
 			case 'OPTIONS':
@@ -197,4 +197,3 @@ final class Words {
     #[OAT\Property(example: "Hello World")]
     public string $words;
 }
-
