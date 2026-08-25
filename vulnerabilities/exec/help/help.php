@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+		<td><div class="code">
 		<h3>About</h3>
 		<p>The purpose of the command injection attack is to inject and execute commands specified by the attacker in the vulnerable application.
 			In situation like this, the application, which executes unwanted system commands, is like a pseudo system shell, and the attacker may use it

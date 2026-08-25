@@ -10,7 +10,7 @@ On impossible only the admin is allowed to retrieve the data.
 
 if (dvwaSecurityLevelGet() == "impossible" && dvwaCurrentUser() != "admin") {
 	print json_encode (array ("result" => "fail", "error" => "Access denied"));
-	exit;
+    return;
 }
 
 if ($_SERVER['REQUEST_METHOD'] != "POST") {
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] != "POST") {
 						"error" => "Only POST requests are accepted"
 					);
 	echo json_encode($result);
-	exit;
+    return;
 }
 
 try {
@@ -31,8 +31,8 @@ try {
 							"error" => 'Invalid format, expecting "{id: {user ID}, first_name: "{first name}", surname: "{surname}"}'
 
 						);
-		echo json_encode($result);
-		exit;
+        echo json_encode($result);
+        return;
 	}
 } catch (Exception $e) {
 	$result = array (
@@ -40,13 +40,19 @@ try {
 						"error" => 'Invalid format, expecting \"{id: {user ID}, first_name: "{first name}", surname: "{surname}\"}'
 
 					);
-	echo json_encode($result);
-	exit;
+    echo json_encode($result);
+    return;
 }
 
 $query = "UPDATE users SET first_name = '" . $data->first_name . "', last_name = '" .  $data->surname . "' where user_id = " . $data->id . "";
-$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+$db = $GLOBALS["___mysqli_ston"];
+$result = mysqli_query($db, $query);
+if (! $result) {
+    $error = is_object($db) ? mysqli_error($db) : mysqli_connect_error();
+    echo json_encode(array("result" => "fail", "error" => $error));
+    return;
+}
 
 print json_encode (array ("result" => "ok"));
-exit;
+return;
 ?>

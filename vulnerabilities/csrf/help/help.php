@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+	<td><div id="code_inner">
 		<h3>About</h3>
 		<p>CSRF is an attack that forces an end user to execute unwanted actions on a web application in which they are currently authenticated.
 			With a little help of social engineering (such as sending a link via email/chat), an attacker may force the users of a web application to execute actions of

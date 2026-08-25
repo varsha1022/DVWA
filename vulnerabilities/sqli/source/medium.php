@@ -9,7 +9,11 @@ if( isset( $_POST[ 'Submit' ] ) ) {
 	switch ($_DVWA['SQLI_DB']) {
 		case MYSQL:
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = $id;";
-			$result = mysqli_query($GLOBALS["___mysqli_ston"], $query) or die( '<pre>' . mysqli_error($GLOBALS["___mysqli_ston"]) . '</pre>' );
+			$result = mysqli_query($GLOBALS["___mysqli_ston"], $query);
+			if ($result === false) {
+				echo '<pre>' . mysqli_error($GLOBALS["___mysqli_ston"]) . '</pre>';
+				return;
+			}
 
 			// Get results
 			while( $row = mysqli_fetch_assoc( $result ) ) {
@@ -30,7 +34,7 @@ if( isset( $_POST[ 'Submit' ] ) ) {
 				$results = $sqlite_db_connection->query($query);
 			} catch (Exception $e) {
 				echo 'Caught exception: ' . $e->getMessage();
-				exit();
+				return;
 			}
 
 			if ($results) {
@@ -46,13 +50,21 @@ if( isset( $_POST[ 'Submit' ] ) ) {
 				echo "Error in fetch ".$sqlite_db->lastErrorMsg();
 			}
 			break;
+		default:
+			$html .= '<pre>Unsupported database type.</pre>';
+			break;
 	}
 }
 
 // This is used later on in the index.php page
 // Setting it here so we can close the database connection in here like in the rest of the source scripts
 $query  = "SELECT COUNT(*) FROM users;";
-$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+$connection = $GLOBALS["___mysqli_ston"];
+$result = mysqli_query($connection,  $query);
+if ($result === false) {
+	echo '<pre>' . (is_object($connection) ? mysqli_error($connection) : (mysqli_connect_error() ? mysqli_connect_error() : '')) . '</pre>';
+	return;
+}
 $number_of_rows = mysqli_fetch_row( $result )[0];
 
 mysqli_close($GLOBALS["___mysqli_ston"]);

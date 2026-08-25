@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+	<td><div id="code_inner">
 		<h3>About</h3>
 		<p>"Cross-Site Scripting (XSS)" attacks are a type of injection problem, in which malicious scripts are injected into the otherwise benign and trusted web sites.
 			XSS attacks occur when an attacker uses a web application to send malicious code, generally in the form of a browser side script,

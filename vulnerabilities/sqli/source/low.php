@@ -5,10 +5,18 @@ if( isset( $_REQUEST[ 'Submit' ] ) ) {
 	$id = $_REQUEST[ 'id' ];
 
 	switch ($_DVWA['SQLI_DB']) {
+		default:
+			$html .= '<pre>Unsupported database type</pre>';
+			break;
 		case MYSQL:
 			// Check database
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
-			$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+			$mysqli_conn = $GLOBALS["___mysqli_ston"];
+			$result = mysqli_query($mysqli_conn, $query);
+			if (! $result) {
+				$err = is_object($mysqli_conn) ? mysqli_error($mysqli_conn) : (mysqli_connect_error() ? mysqli_connect_error() : false);
+				$html .= '<pre>' . $err . '</pre>';
+			}
 
 			// Get results
 			while( $row = mysqli_fetch_assoc( $result ) ) {
@@ -20,7 +28,7 @@ if( isset( $_REQUEST[ 'Submit' ] ) ) {
 				$html .= "<pre>ID: {$id}<br />First name: {$first}<br />Surname: {$last}</pre>";
 			}
 
-			mysqli_close($GLOBALS["___mysqli_ston"]);
+			mysqli_close($mysqli_conn);
 			break;
 		case SQLITE:
 			global $sqlite_db_connection;
@@ -34,7 +42,6 @@ if( isset( $_REQUEST[ 'Submit' ] ) ) {
 				$results = $sqlite_db_connection->query($query);
 			} catch (Exception $e) {
 				echo 'Caught exception: ' . $e->getMessage();
-				exit();
 			}
 
 			if ($results) {

@@ -8,7 +8,20 @@ use Src\OrderController;
 use Src\LoginController;
 use Src\Helpers;
 
-header("Access-Control-Allow-Origin: *");
+// Restrict CORS to same-origin or an explicit whitelist to avoid a permissive policy
+$allowed_origins = [
+    'http://localhost',
+    'https://localhost',
+];
+if (!empty($_SERVER['HTTP_ORIGIN'])) {
+    $origin = $_SERVER['HTTP_ORIGIN'];
+    $parsed = parse_url($origin);
+    $origin_host = $parsed['host'] ?? '';
+    $server_host = $_SERVER['SERVER_NAME'] ?? ($_SERVER['HTTP_HOST'] ?? '');
+    if ($origin_host === $server_host || in_array($origin, $allowed_origins, true)) {
+        header("Access-Control-Allow-Origin: $origin");
+    }
+}
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: OPTIONS,GET,POST,PUT,DELETE");
 header("Access-Control-Max-Age: 3600");
@@ -32,8 +45,8 @@ foreach ($uri as $pos => $dir) {
 // everything else results in a 404 Not Found
 
 if (count($local_uri) < 2) {
-	header("HTTP/1.1 404 Not Found");
-	exit();
+    header("HTTP/1.1 404 Not Found");
+    return;
 }
 
 $requestMethod = $_SERVER["REQUEST_METHOD"];
@@ -43,8 +56,8 @@ $version = $local_uri[0];
 if (preg_match ("/v([0-9]*)/", $version, $matches)) {
 	$version = intval ($matches[1]);
 } else {
-	header("HTTP/1.1 404 Not Found");
-	exit();
+    header("HTTP/1.1 404 Not Found");
+    return;
 }
 $controller = $local_uri[1];
 

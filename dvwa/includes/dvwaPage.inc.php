@@ -1,13 +1,12 @@
 <?php
 
 if( !defined( 'DVWA_WEB_PAGE_TO_ROOT' ) ) {
-	die( 'DVWA System error- WEB_PAGE_TO_ROOT undefined' );
-	exit;
+    throw new RuntimeException("DVWA System error - WEB_PAGE_TO_ROOT undefined");
 }
 
-if (!file_exists(DVWA_WEB_PAGE_TO_ROOT . 'config/config.inc.php')) {
-	die ("DVWA System error - config file not found. Copy config/config.inc.php.dist to config/config.inc.php and configure to your environment.");
-}
+ if (!file_exists(DVWA_WEB_PAGE_TO_ROOT . 'config/config.inc.php')) {
+ 	throw new RuntimeException("DVWA System error - config file not found. Copy config/config.inc.php.dist to config/config.inc.php and configure to your environment.");
+ }
 
 // Include configs
 require_once DVWA_WEB_PAGE_TO_ROOT . 'config/config.inc.php';
@@ -56,8 +55,8 @@ function dvwa_start_session() {
 		$samesite = "";
 	}
 
-	$maxlifetime = 86400;
-	$secure = false;
+ 	$maxlifetime = 86400;
+ 	$secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443);
 	$domain = parse_url($_SERVER['HTTP_HOST'], PHP_URL_HOST);
 
 	/*
@@ -98,11 +97,11 @@ function dvwa_start_session() {
 		session_start();
 		session_regenerate_id(); // force a new id to be generated
 	}
-	else {
-		if (isset($_COOKIE[session_name()])) // if a session id already exists
-			session_id($_COOKIE[session_name()]); // we keep the same id
-		session_start(); // otherwise a new one will be generated here
-	}
+ 	else {
+ 		if (isset($_COOKIE[session_name()]) && preg_match('/^[a-zA-Z0-9,-]{16,128}$/', $_COOKIE[session_name()])) // validate existing session id
+ 			session_id($_COOKIE[session_name()]); // we keep the same id
+ 		session_start(); // otherwise a new one will be generated here
+ 	}
 }
 
 if (array_key_exists ("Login", $_POST) && $_POST['Login'] == "Login") {
@@ -223,7 +222,7 @@ function dvwaSecurityLevelSet( $pSecurityLevel ) {
 		$httponly = false;
 	}
 
-	setcookie( 'security', $pSecurityLevel, 0, "/", "", false, $httponly );
+    setcookie( 'security', $pSecurityLevel, 0, "/", "", ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)), $httponly );
 	$_COOKIE['security'] = $pSecurityLevel;
 }
 

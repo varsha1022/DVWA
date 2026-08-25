@@ -8,25 +8,25 @@ function encrypt ($plaintext, $iv) {
 	# Default padding is PKCS#7 which is interchangeable with PKCS#5
 	# https://en.wikipedia.org/wiki/Padding_%28cryptography%29#PKCS#5_and_PKCS#7
 
-	if (strlen ($iv) != 16) {
-		throw new Exception ("IV must be 16 bytes, " . strlen ($iv) . " passed");
-	}
+    if (strlen ($iv) != 16) {
+        throw new InvalidArgumentException ("IV must be 16 bytes, " . strlen ($iv) . " passed");
+    }
 	$tag = "";
 	$e = openssl_encrypt($plaintext, ALGO, KEY, OPENSSL_RAW_DATA, $iv, $tag);
-	if ($e === false) {
-		throw new Exception ("Encryption failed");
-	}
+    if ($e === false) {
+        throw new UnexpectedValueException ("Encryption failed");
+    }
 	return $e;
 }
 
 function decrypt ($ciphertext, $iv) {
-	if (strlen ($iv) != 16) {
-		throw new Exception ("IV must be 16 bytes, " . strlen ($iv) . " passed");
-	}
+    if (strlen ($iv) != 16) {
+        throw new InvalidArgumentException ("IV must be 16 bytes, " . strlen ($iv) . " passed");
+    }
 	$e = openssl_decrypt($ciphertext, ALGO, KEY, OPENSSL_RAW_DATA, $iv);
-	if ($e === false) {
-		throw new Exception ("Decryption failed");
-	}
+    if ($e === false) {
+        throw new UnexpectedValueException ("Decryption failed");
+    }
 	return $e;
 }
 

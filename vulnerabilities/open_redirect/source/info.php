@@ -32,7 +32,7 @@ if ($info == "") {
 	?>
 	<p>Missing quote ID.</p>
 	<?php
-	exit;
+	return;
 }
 
 $page[ 'body' ] .= "

@@ -14,7 +14,7 @@ $configFileNames = [
 if( !in_array($file, $configFileNames) ) {
     // This isn't the page we want!
     echo "ERROR: File not found!";
-    exit;
+    return;
 }
 
 ?>

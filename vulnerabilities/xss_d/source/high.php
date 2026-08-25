@@ -13,7 +13,7 @@ if ( array_key_exists( "default", $_GET ) && !is_null ($_GET[ 'default' ]) ) {
 			break;
 		default:
 			header ("location: ?default=English");
-			exit;
+				
 	}
 }
 

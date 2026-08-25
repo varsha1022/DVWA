@@ -6,11 +6,20 @@ if( isset( $_GET[ 'Login' ] ) ) {
 
 	// Get password
 	$pass = $_GET[ 'password' ];
-	$pass = md5( $pass );
+	$pass = hash('sha256', $pass);
 
 	// Check the database
 	$query  = "SELECT * FROM `users` WHERE user = '$user' AND password = '$pass';";
-	$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+	$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query);
+	if( $result === false ) {
+		if (is_object($GLOBALS["___mysqli_ston"] )) {
+			$error = mysqli_error($GLOBALS["___mysqli_ston"]);
+		} else {
+			$conn_err = mysqli_connect_error();
+			$error = $conn_err ? $conn_err : false;
+		}
+		$html .= '<pre>' . $error . '</pre>';
+	}
 
 	if( $result && mysqli_num_rows( $result ) == 1 ) {
 		// Get users details

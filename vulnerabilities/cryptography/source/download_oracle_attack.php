@@ -11,6 +11,6 @@ header("Content-Disposition: attachment; filename= oracle_attack.php");
 
 // dump the picture and stop the script
 fpassthru($fp);
-exit;
+fclose($fp);
 
 ?>

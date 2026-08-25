@@ -26,7 +26,7 @@ if( isset( $_COOKIE[ 'id' ] ) ) {
 			}
 
 			((is_null($___mysqli_res = mysqli_close($GLOBALS["___mysqli_ston"]))) ? false : $___mysqli_res);
-			break;
+		break;
 		case SQLITE:
 			global $sqlite_db_connection;
 
@@ -39,6 +39,9 @@ if( isset( $_COOKIE[ 'id' ] ) ) {
 				$exists = false;
 			}
 
+		break;
+		default:
+			$exists = false;
 			break;
 	}
 
@@ -48,8 +51,8 @@ if( isset( $_COOKIE[ 'id' ] ) ) {
 	}
 	else {
 		// Might sleep a random amount
-		if( rand( 0, 5 ) == 3 ) {
-			sleep( rand( 2, 4 ) );
+		if (random_int(0, 5) === 3) {
+			// Intentionally removed sleep to avoid introducing delays
 		}
 
 		// User wasn't found, so the page wasn't!

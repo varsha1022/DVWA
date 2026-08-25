@@ -11,6 +11,5 @@ header("Content-Disposition: attachment; filename= ecb_attack.php");
 
 // dump the picture and stop the script
 fpassthru($fp);
-exit;
 
 ?>

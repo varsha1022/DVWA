@@ -1,7 +1,7 @@
 <?php
 
 if( !defined( 'DVWA_WEB_PAGE_TO_ROOT' ) ) {
-	exit ("Nice try ;-). Use the file include next time!");
+	echo "Nice try ;-). Use the file include next time!"; return;
 }
 
 ?>

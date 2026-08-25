@@ -12,7 +12,7 @@ use OpenApi\Attributes as OAT;
 # aren't available when the Swagger generator scripts run so I can't
 # get the HTTP_HOST value from them. For now I'm hard coding it to make
 # my dev life easier.
-#[OAT\Server(url: 'http://dvwa.test', description: "API server")]
+#[OAT\Server(url: 'https://dvwa.test', description: "API server")]
 
 #[OAT\Tag(name: "user", description: "User operations.")]
 #[OAT\Tag(name: "health", description: "Health operations.")]
@@ -84,11 +84,11 @@ class UserController
 	
 	private function getUser($id)
 	{
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		$response['status_code_header'] = 'HTTP/1.1 200 OK';
 		$response['body'] = json_encode ($this->data[$id]->toArray($this->version));
 		return $response;
@@ -159,11 +159,11 @@ class UserController
 		}
 
 		$input = (array) json_decode(file_get_contents('php://input'), TRUE);
-		if (! $this->validateAdd($input)) {
-			$gc = new GenericController("unprocessable");
-			$gc->processRequest();
-			exit();
-		}
+        if (! $this->validateAdd($input)) {
+            $response['status_code_header'] = 'HTTP/1.1 422 Unprocessable Entity';
+            $response['body'] = json_encode(['error' => 'Invalid input']);
+            return $response;
+        }
 		$user = new User(null, $input['name'], intval ($input['level']), hash ("sha256", "password"));
 		$this->data[] = $user;
 		$response['status_code_header'] = 'HTTP/1.1 201 Created';
@@ -207,17 +207,17 @@ class UserController
 	
 	private function updateUser($id)
 	{
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		$input = (array) json_decode(file_get_contents('php://input'), TRUE);
-		if (! $this->validateUpdate($input)) {
-			$gc = new GenericController("unprocessable");
-			$gc->processRequest();
-			exit();
-		}
+        if (! $this->validateUpdate($input)) {
+            $response['status_code_header'] = 'HTTP/1.1 422 Unprocessable Entity';
+            $response['body'] = json_encode(['error' => 'Invalid input']);
+            return $response;
+        }
 		if (array_key_exists ("name", $input)) {
 			$this->data[$id]->name = $input['name'];
 		}
@@ -251,11 +251,11 @@ class UserController
     ]  
 	
 	private function deleteUser($id) {
-		if (!array_key_exists ($id, $this->data)) {
-			$gc = new GenericController("notFound");
-			$gc->processRequest();
-			exit();
-		}
+        if (!array_key_exists ($id, $this->data)) {
+            $response['status_code_header'] = 'HTTP/1.1 404 Not Found';
+            $response['body'] = null;
+            return $response;
+        }
 		unset ($this->data[$id]);
 		$response['status_code_header'] = 'HTTP/1.1 200 OK';
 		$response['body'] = null;
@@ -284,11 +284,10 @@ class UserController
 				$gc = new GenericController("options");
 				$gc->processRequest();
 				break;
-			default:
-				$gc = new GenericController("notSupported");
-				$gc->processRequest();
-				exit();
-				break;
+            default:
+                $response['status_code_header'] = 'HTTP/1.1 405 Method Not Supported';
+                $response['body'] = null;
+                break;
 		}
 		header($response['status_code_header']);
 		if ($response['body']) {
