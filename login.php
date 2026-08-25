@@ -24,20 +24,26 @@ if( isset( $_POST[ 'Login' ] ) ) {
 	$pass = $_POST[ 'password' ];
 	$pass = stripslashes( $pass );
 	$pass = ((isset($GLOBALS["___mysqli_ston"]) && is_object($GLOBALS["___mysqli_ston"])) ? mysqli_real_escape_string($GLOBALS["___mysqli_ston"],  $pass ) : ((trigger_error("[MySQLConverterToo] Fix the mysql_escape_string() call! This code does not work.", E_USER_ERROR)) ? "" : ""));
-	$pass = md5( $pass );
+    $pass = hash('sha256', stripslashes($_POST['password']));
 
-	$query = ("SELECT table_schema, table_name, create_time
-				FROM information_schema.tables
-				WHERE table_schema='{$_DVWA['db_database']}' AND table_name='users'
-				LIMIT 1");
-	$result = @mysqli_query($GLOBALS["___mysqli_ston"],  $query );
-	if( mysqli_num_rows( $result ) != 1 ) {
-		dvwaMessagePush( "First time using DVWA.<br />Need to run 'setup.php'." );
-		dvwaRedirect( DVWA_WEB_PAGE_TO_ROOT . 'setup.php' );
-	}
+    $query = ("SELECT table_schema, table_name, create_time
+                FROM information_schema.tables
+                WHERE table_schema='{$_DVWA['db_database']}' AND table_name='users'
+                LIMIT 1");
+    $mysqli_conn = $GLOBALS["___mysqli_ston"];
+    $result = mysqli_query($mysqli_conn, $query);
+    if( mysqli_num_rows( $result ) != 1 ) {
+        dvwaMessagePush( "First time using DVWA.<br />Need to run 'setup.php'." );
+        dvwaRedirect( DVWA_WEB_PAGE_TO_ROOT . 'setup.php' );
+    }
 
-	$query  = "SELECT * FROM `users` WHERE user='$user' AND password='$pass';";
-	$result = @mysqli_query($GLOBALS["___mysqli_ston"],  $query ) or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '.<br />Try <a href="setup.php">installing again</a>.</pre>' );
+    $query  = "SELECT * FROM `users` WHERE user='$user' AND password='$pass';";
+    $result = mysqli_query($mysqli_conn, $query);
+    if( $result === false ) {
+        $err = is_object($mysqli_conn) ? mysqli_error($mysqli_conn) : mysqli_connect_error();
+        dvwaMessagePush( '<pre>' . $err . '.<br />Try <a href="setup.php">installing again</a>.</pre>' );
+        dvwaRedirect( DVWA_WEB_PAGE_TO_ROOT . 'setup.php' );
+    }
 	if( $result && mysqli_num_rows( $result ) == 1 ) {    // Login Successful...
 		dvwaMessagePush( "You have logged in as '{$user}'" );
 		dvwaLogin( $user );
