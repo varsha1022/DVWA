@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+		<td><div id="code_inner">
 		<h3>About</h3>
 		<p>Some web applications allow the user to specify input that is used directly into file streams or allows the user to upload files to the server.
 			At a later time the web application accesses the user supplied input in the web applications context. By doing this, the web application is allowing
