@@ -6,10 +6,10 @@ if (array_key_exists ("redirect", $_GET) && $_GET['redirect'] != "") {
 		?>
 		<p>Absolute URLs not allowed.</p>
 		<?php
-		exit;
+        return;
 	} else {
 		header ("location: " . $_GET['redirect']);
-		exit;
+        return;
 	}
 }
 
@@ -17,5 +17,5 @@ http_response_code (500);
 ?>
 <p>Missing redirect target.</p>
 <?php
-exit;
+return;
 ?>
