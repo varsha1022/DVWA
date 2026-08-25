@@ -4,7 +4,7 @@
 	<div id="code">
 	<table width='100%' bgcolor='white' style="border:2px #C0C0C0 solid">
 	<tr>
-	<td><div id="code">
+		<td><div class="code">
 		<h3>About</h3>
 		<p>Uploaded files represent a significant risk to web applications. The first step in many attacks is to get some code to the system to be attacked.
 			Then the attacker only needs to find a way to get the code executed. Using a file upload helps the attacker accomplish the first step.</p>
