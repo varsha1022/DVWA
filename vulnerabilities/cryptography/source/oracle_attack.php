@@ -3,9 +3,9 @@
 require_once ("token_library_high.php");
 
 function xor_byte_array ($a1, $a2) {
-	if (count ($a1) != count ($a2)) {
-		throw new Exception ("Arrays are different length");
-	}
+    if (count ($a1) != count ($a2)) {
+        throw new LengthException ("Arrays are different length");
+    }
 	$out = [];
 	for ($i = 0; $i < count ($a1); $i++) {
 		$out[] = $a1[$i] ^ $a2[$i];
@@ -62,18 +62,18 @@ function make_call ($token, $iv, $url = null) {
 
 		// May return false or something that evaluates to false
 		// so can't do strict type check
-		if ($response == false) {
-			print "Could not access remote server, is the URL correct?
+        if ($response == false) {
+            print "Could not access remote server, is the URL correct?
 ${url}
 ";
-			exit;
-		}
-		if (strpos ($header, "200 OK") === false) {
-			print "Check token script not found, have you got the right URL?
+            throw new RuntimeException("Could not access remote server: " . $url);
+        }
+        if (strpos ($header, "200 OK") === false) {
+            print "Check token script not found, have you got the right URL?
 ${url}
 ";
-			exit;
-		}
+            throw new RuntimeException("Check token script not found at: " . $url);
+        }
 
 		curl_close($ch);
 	}
@@ -293,7 +293,7 @@ To test locally, pass --local, otherwise pass the IV, token and URL for the remo
 -h, --help - help
 
 ";
-	exit;
+    return;
 } elseif (array_key_exists ("l", $options) || array_key_exists ("local", $options)) {
 	print "Creating the token locally\n\n";
 
@@ -312,7 +312,7 @@ To test locally, pass --local, otherwise pass the IV, token and URL for the remo
 	$url = $options['url'];
 } else {
 	print "Either specify --local or provide the IV, token and URL\n\n";
-	exit;
+    return;
 }
 
 do_attack ($iv, $token, $url);
