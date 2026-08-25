@@ -6,6 +6,9 @@ if( isset( $_GET[ 'Submit' ] ) ) {
 	$exists = false;
 
 	switch ($_DVWA['SQLI_DB']) {
+		default:
+			$exists = false;
+			break;
 		case MYSQL:
 			// Check database
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
@@ -13,7 +16,7 @@ if( isset( $_GET[ 'Submit' ] ) ) {
 				$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ); // Removed 'or die' to suppress mysql errors
 			} catch (Exception $e) {
 				print "There was an error.";
-				exit;
+				$exists = false;
 			}
 
 			$exists = false;
