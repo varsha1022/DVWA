@@ -4,8 +4,8 @@
 	<div id="code">
 		<table width="100%" bgcolor="white" style="border:2px #C0C0C0 solid">
 			<tr>
-				<td>
-					<div id="code">
+                <td>
+                    <div id="code_inner">
 						<h3>About</h3>
 						<p>Broken Access Control (BAC) refers to a situation where an application fails to properly
 							enforce restrictions on what authenticated users are allowed to do.
