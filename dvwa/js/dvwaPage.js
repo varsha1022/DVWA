@@ -13,7 +13,9 @@ function validate_required(field,alerttxt)
 {
 with (field) {
   if (value==null||value=="") {
-    alert(alerttxt);return false;
+    field.setCustomValidity(alerttxt);
+    if (typeof field.reportValidity === 'function') field.reportValidity();
+    return false;
   }
   else {
     return true;
@@ -35,11 +37,14 @@ with (thisform) {
 }
 
 function confirmClearGuestbook() {
-	return confirm("Are you sure you want to clear the guestbook?");
+    const detail = {message: "Are you sure you want to clear the guestbook?", result: null};
+    const ev = new CustomEvent('dvwa:confirm', {detail, cancelable: true});
+    window.dispatchEvent(ev);
+    return Boolean(detail.result);
 }
 
 function toggleTheme() {
     document.body.classList.toggle('dark');
     const theme = document.body.classList.contains('dark') ? 'dark' : 'light';
-    document.cookie = "theme=" + theme + "; path=/";
+    document.cookie = "theme=" + encodeURIComponent(theme) + "; path=/; SameSite=Strict; Secure";
 }
